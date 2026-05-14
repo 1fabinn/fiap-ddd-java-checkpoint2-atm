@@ -1,4 +1,4 @@
-package br.com.fiap.bank.model;
+package br.com.fiapbank.model.enumeracoes;
 
 public enum TipoMovimentacao {
 

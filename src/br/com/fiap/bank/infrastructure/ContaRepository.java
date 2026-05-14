@@ -1,43 +1,35 @@
-package br.com.fiap.bank.infrastructure;
+package br.com.fiapbank.infrastructure;
 
-import br.com.fiap.bank.model.Cliente;
-import br.com.fiap.bank.model.Conta;
-import br.com.fiap.bank.model.ContaAcesso;
-import br.com.fiap.bank.model.ContaFactory;
+import br.com.fiapbank.model.entidades.Conta;
 
 public class ContaRepository {
 
-    private static ContaRepository instance;
+    private static ContaRepository instancia;
 
     private Conta conta;
 
     private ContaRepository() {
 
-        Cliente cliente = new Cliente(
-                "Fabinho Silva"
-        );
-
-        ContaAcesso acesso = new ContaAcesso(
-                "1234"
-        );
-
-        this.conta = ContaFactory.criarConta(
-                "CORRENTE",
-                cliente,
-                acesso
-        );
     }
 
     public static ContaRepository getInstance() {
 
-        if (instance == null) {
-            instance = new ContaRepository();
+        if (instancia == null) {
+
+            instancia =
+                    new ContaRepository();
         }
 
-        return instance;
+        return instancia;
     }
 
-    public Conta buscarConta() {
+    public void salvar(Conta conta) {
+
+        this.conta = conta;
+    }
+
+    public Conta obterConta() {
+
         return conta;
     }
 }

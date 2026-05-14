@@ -1,12 +1,14 @@
-package br.com.fiap.bank.application;
+package br.com.fiapbank.application;
+
+import br.com.fiapbank.presentation.TerminalBancarioController;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        ATMApplication application =
-                new ATMApplication();
+        TerminalBancarioController controller =
+                new TerminalBancarioController();
 
-        application.iniciar();
+        controller.iniciar();
     }
 }

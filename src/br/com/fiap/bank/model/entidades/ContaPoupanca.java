@@ -1,4 +1,6 @@
-package br.com.fiap.bank.model;
+package br.com.fiapbank.model.entidades;
+
+import br.com.fiapbank.model.valueobjects.ContaAcesso;
 
 import java.math.BigDecimal;
 
@@ -15,15 +17,11 @@ public class ContaPoupanca extends Conta {
     @Override
     protected void aplicarRegraDeTaxa() {
 
-        // Conta poupança não possui taxa
     }
 
-    public void aplicarRendimento() {
+    @Override
+    protected BigDecimal obterTaxaSaque() {
 
-        Dinheiro rendimento = new Dinheiro(
-                new BigDecimal("10.00")
-        );
-
-        registrarRendimento(rendimento);
+        return BigDecimal.ZERO;
     }
 }

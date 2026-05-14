@@ -1,7 +1,9 @@
-package br.com.fiap.bank.model;
+package br.com.fiapbank.model.entidades;
+
+import br.com.fiapbank.model.enumeracoes.TipoMovimentacao;
+import br.com.fiapbank.model.valueobjects.Dinheiro;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
 
 public class Movimentacao {
 
@@ -13,10 +15,6 @@ public class Movimentacao {
             TipoMovimentacao tipo,
             Dinheiro valor
     ) {
-
-        if (tipo == null || valor == null) {
-            throw new IllegalArgumentException("Dados inválidos.");
-        }
 
         this.dataHora = LocalDateTime.now();
         this.tipo = tipo;
@@ -42,19 +40,13 @@ public class Movimentacao {
             return true;
         }
 
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!(obj instanceof Movimentacao)) {
             return false;
         }
 
-        Movimentacao that = (Movimentacao) obj;
+        Movimentacao outra =
+                (Movimentacao) obj;
 
-        return Objects.equals(dataHora, that.dataHora)
-                && tipo == that.tipo
-                && Objects.equals(valor, that.valor);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(dataHora, tipo, valor);
+        return tipo.equals(outra.tipo);
     }
 }
